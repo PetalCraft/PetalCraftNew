@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  background: radial-gradient(circle at center, #ffe6f2 0%, #ffd6eb 40%, #f9cfe5 100%);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  color: #444;
+}
+
+button {
+  background: #ffb6d9;
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff9ac8;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 300px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(255, 182, 217, 0.4);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.error {
+  color: red;
+}
+
+.credit {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.gallery-container {
+  max-width: 1100px;
+  margin: 60px auto;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 30px rgba(255, 150, 200, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+img, video {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover, video:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(255, 150, 200, 0.4);
+}
+
+video.portrait {
+  aspect-ratio: 9/16;
+  object-fit: cover;
+}
+
+.glow-left, .glow-right {
+  position: fixed;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+}
+
+.glow-left {
+  left: 0;
+  background: linear-gradient(to right, #ffcce0 10%, transparent);
+}
+
+.glow-right {
+  right: 0;
+  background: linear-gradient(to left, #ffcce0 10%, transparent);
+}
+
+@media (max-width: 768px) {
+  .gallery-container {
+    width: 90%;
+    padding: 20px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .glow-left, .glow-right {
+    width: 100px;
+    filter: blur(60px);
+  }
+}
